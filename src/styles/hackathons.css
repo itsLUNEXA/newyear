@@ -5,6 +5,7 @@
 .hk-page {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   padding: clamp(1.25rem, 3vw, 2rem) 1.25rem 3rem;
   background: linear-gradient(180deg, #431c29 0%, #582637 45%, #6a3143 75%, #371622 100%);
   color: #fff6f8;
@@ -681,6 +682,7 @@
 
 .hk-detail-page {
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: #faf7f2;
   background-image:
     radial-gradient(circle at 18% 15%, rgba(244, 224, 229, 0.42) 0%, transparent 45%),
