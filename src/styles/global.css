@@ -1,0 +1,260 @@
+:root {
+  /* Palette: Warm cream, blush pink, dusty rose, deep burgundy, soft champagne gold */
+  --cream: #faf3ea;
+  --cream-deep: #f2e4d3;
+  --paper: #fffaf3;
+  --blush: #f2d5da;
+  --blush-soft: #f8e7ea;
+  --dusty-rose: #c5828e;
+  --dusty-rose-deep: #ab6371;
+  --burgundy: #6a1d30;
+  --burgundy-deep: #48101f;
+  --gold: #d6b272;
+  --gold-light: #edd7aa;
+
+  /* Ink & Neutrals */
+  --ink: #331e24;
+  --ink-soft: #5f424a;
+  --ink-muted: #84666e;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-hand: 'Caveat', 'Bradley Hand', cursive;
+
+  /* Shadows — Embossed Pressed-Wool Felt Depth */
+  --shadow-soft:
+    0 6px 14px rgba(72, 16, 31, 0.1),
+    inset 0 2px 3px rgba(255, 250, 244, 0.78),
+    inset 0 -2px 4px rgba(72, 16, 31, 0.1);
+  --shadow-card:
+    0 12px 26px rgba(72, 16, 31, 0.15),
+    0 3px 8px rgba(72, 16, 31, 0.08),
+    inset 0 2px 4px rgba(255, 250, 244, 0.82),
+    inset 0 -3px 6px rgba(72, 16, 31, 0.11);
+  --shadow-polaroid:
+    0 14px 28px rgba(51, 30, 36, 0.18),
+    0 3px 8px rgba(51, 30, 36, 0.09),
+    inset 0 2px 3px rgba(255, 250, 244, 0.85),
+    inset 0 -2px 5px rgba(72, 16, 31, 0.1);
+
+  /* Soft Fine Felt / Wool Micro-Texture (subtle, no graph-paper grid) */
+  --wool-weave-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.48  0 0 0 0 0.20  0 0 0 0 0.26  0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --wool-weave-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='fd'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.94  0 0 0 0 0.88  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fd)'/%3E%3C/svg%3E");
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.18;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Firm woven wool scrapbook paper background */
+.scrapbook-paper {
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--cream);
+  background-image:
+    var(--wool-weave-light),
+    radial-gradient(circle at 12% 16%, rgba(242, 213, 218, 0.42) 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(214, 178, 114, 0.18) 0%, transparent 38%),
+    radial-gradient(circle at 80% 78%, rgba(242, 213, 218, 0.35) 0%, transparent 44%),
+    radial-gradient(circle at 18% 85%, rgba(214, 178, 114, 0.14) 0%, transparent 40%);
+  overflow-x: hidden;
+}
+
+/* Subtle floating hearts & stars layer */
+.floating-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-item {
+  position: absolute;
+  color: var(--dusty-rose);
+  opacity: 0.22;
+  user-select: none;
+  animation: floatGentle 9s ease-in-out infinite;
+}
+
+.floating-item--gold {
+  color: var(--gold);
+  opacity: 0.3;
+}
+
+/* Decorative washi tape */
+.washi-tape {
+  position: absolute;
+  height: 24px;
+  width: 84px;
+  background: linear-gradient(
+    90deg,
+    rgba(242, 213, 218, 0.85),
+    rgba(237, 215, 170, 0.78)
+  );
+  border-left: 1px dashed rgba(255, 255, 255, 0.65);
+  border-right: 1px dashed rgba(255, 255, 255, 0.65);
+  box-shadow: 0 2px 6px rgba(72, 16, 31, 0.09);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.washi-tape--gold {
+  background: linear-gradient(
+    90deg,
+    rgba(237, 215, 170, 0.86),
+    rgba(214, 178, 114, 0.72)
+  );
+}
+
+.washi-tape--rose {
+  background: linear-gradient(
+    90deg,
+    rgba(242, 213, 218, 0.88),
+    rgba(197, 130, 142, 0.55)
+  );
+}
+
+/* Page transition animations */
+.page-enter {
+  animation: pageReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Page-turn overlay when leaving landing page */
+.page-turn-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  perspective: 1600px;
+}
+
+.page-turn-leaf {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    #fffaf3 0%,
+    #faf3ea 45%,
+    #f2e4d3 85%,
+    #e8d0ba 100%
+  );
+  box-shadow: -24px 0 60px rgba(32, 12, 18, 0.45);
+  transform-origin: left center;
+  animation: bookPageTurn 0.95s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bookPageTurn {
+  0% {
+    opacity: 0;
+    transform: translateX(100%) rotateY(-28deg);
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(0%) rotateY(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0%) rotateY(0deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(6deg);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

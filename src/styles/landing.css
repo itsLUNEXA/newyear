@@ -1,0 +1,809 @@
+/* =========================================================
+   LANDING PAGE — MATCHED TO WEBSITE BURGUNDY, BLUSH, CREAM & GOLD THEME
+   ========================================================= */
+
+.lp-universe {
+  background: linear-gradient(
+    180deg,
+    #3d1320 0%,
+    #4f1a2b 28%,
+    #5e2034 52%,
+    #4c1829 74%,
+    #38101d 100%
+  );
+  color: #fff7eb;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   1. HERO SECTION (100vh)
+   ========================================================= */
+
+.lp-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.lp-hero-bg {
+  position: absolute;
+  inset: -40px 0;
+  background-image: url('/images/hero-2027-fairytale.jpg');
+  background-size: cover;
+  background-position: center 45%;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.lp-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(106, 29, 48, 0.14) 0%, rgba(56, 16, 28, 0.42) 100%),
+    linear-gradient(
+      180deg,
+      rgba(56, 16, 28, 0.56) 0%,
+      transparent 22%,
+      transparent 76%,
+      rgba(56, 16, 28, 0.82) 100%
+    );
+  pointer-events: none;
+}
+
+.lp-sky-effects {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lp-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #f4dcad;
+  box-shadow: 0 0 8px rgba(244, 220, 173, 0.8);
+  animation: lpTwinkle 4s ease-in-out infinite;
+}
+
+@keyframes lpTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2);
+  }
+}
+
+.lp-petal {
+  position: absolute;
+  top: -24px;
+  border-radius: 70% 30% 65% 35%;
+  background: linear-gradient(135deg, rgba(232, 168, 140, 0.65), rgba(244, 220, 173, 0.5));
+  animation: lpPetalFall linear infinite;
+}
+
+@keyframes lpPetalFall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(105vh) translateX(36px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+/* Top Navigation (frosted burgundy bar cleanly covers image top edge) */
+.lp-nav {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 0.95rem clamp(1.25rem, 4vw, 3rem);
+  background: linear-gradient(
+    180deg,
+    rgba(58, 18, 30, 0.96) 0%,
+    rgba(58, 18, 30, 0.88) 78%,
+    rgba(58, 18, 30, 0) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lp-logo {
+  font-family: var(--font-hand);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff7eb;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-shadow: 0 2px 10px rgba(40, 10, 20, 0.65);
+}
+
+.lp-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(72, 22, 38, 0.62);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(244, 220, 173, 0.28);
+}
+
+.lp-nav-links button {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #f8e7ea;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lp-nav-links button:hover {
+  background: rgba(244, 220, 173, 0.18);
+  color: #fff7eb;
+}
+
+.lp-nav-cta {
+  padding: 0.52rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 220, 173, 0.65);
+  background: rgba(106, 29, 48, 0.82);
+  backdrop-filter: blur(8px);
+  color: #f4dcad;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.lp-nav-cta:hover {
+  transform: translateY(-1px);
+  background: rgba(244, 220, 173, 0.18);
+}
+
+/* Hero Corner CTAs (bottom-right) */
+.lp-hero-corner-actions {
+  position: absolute;
+  right: clamp(1.25rem, 3.5vw, 2.5rem);
+  bottom: clamp(1.25rem, 3.5vw, 2.25rem);
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.65rem;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.lp-btn--gold {
+  border: 1.5px solid rgba(255, 240, 212, 0.78);
+  background: linear-gradient(135deg, #f4dcad 0%, #deb369 100%);
+  color: #48101f;
+  box-shadow: 0 10px 26px rgba(24, 6, 12, 0.45);
+}
+
+.lp-btn--gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(244, 220, 173, 0.35);
+}
+
+.lp-btn--glass {
+  border: 1px solid rgba(244, 220, 173, 0.52);
+  background: rgba(72, 16, 31, 0.78);
+  backdrop-filter: blur(10px);
+  color: #fff7eb;
+}
+
+.lp-btn--glass:hover {
+  transform: translateY(-2px);
+  background: rgba(106, 29, 48, 0.9);
+}
+
+.lp-scroll-cue {
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  margin-bottom: 1rem;
+  padding: 0.55rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 220, 173, 0.42);
+  background: rgba(62, 16, 30, 0.92);
+  backdrop-filter: blur(10px);
+  color: #f4dcad;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(24, 6, 12, 0.55);
+}
+
+.lp-scroll-arrow {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* =========================================================
+   SHARED SECTION STYLING
+   ========================================================= */
+
+.lp-section {
+  position: relative;
+  padding: clamp(4rem, 7vw, 6.5rem) 1.25rem;
+}
+
+.lp-section-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.lp-section-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.lp-eyebrow {
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #e8a88c;
+  margin-bottom: 0.5rem;
+}
+
+.lp-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  color: #fff7eb;
+  margin-bottom: 0.65rem;
+}
+
+.lp-lead {
+  font-size: 1rem;
+  color: #d8cee8;
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.lp-photo-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: rgba(47, 39, 78, 0.7);
+  color: #f4dcad;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* =========================================================
+   2. INTERACTIVE MEMORY TIMELINE
+   ========================================================= */
+
+.lp-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 1rem 0;
+}
+
+.lp-timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(244, 220, 173, 0.55) 12%,
+    rgba(232, 168, 140, 0.55) 88%,
+    transparent 100%
+  );
+}
+
+.lp-tl-item {
+  position: relative;
+  width: calc(50% - 2.25rem);
+}
+
+.lp-tl-item--left {
+  align-self: flex-start;
+}
+
+.lp-tl-item--right {
+  align-self: flex-end;
+}
+
+.lp-tl-node {
+  position: absolute;
+  top: 1.5rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #4f1a2b;
+  border: 1.5px solid #f4dcad;
+  color: #f4dcad;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px rgba(244, 220, 173, 0.4);
+}
+
+.lp-tl-item--left .lp-tl-node {
+  right: -3.2rem;
+}
+
+.lp-tl-item--right .lp-tl-node {
+  left: -3.2rem;
+}
+
+.lp-tl-card {
+  background: rgba(74, 22, 38, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(244, 220, 173, 0.28);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 18px 40px rgba(24, 6, 12, 0.42);
+}
+
+.lp-tl-photo-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #350f1b;
+  margin-bottom: 0.85rem;
+}
+
+.lp-tl-photo {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  display: block;
+}
+
+.lp-tl-meta {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e8a88c;
+  margin-bottom: 0.35rem;
+}
+
+.lp-tl-loc {
+  color: #cfc6e0;
+  margin-left: 0.35rem;
+}
+
+.lp-tl-caption {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: #fff7eb;
+}
+
+/* =========================================================
+   3. OUR LITTLE MOMENTS GALLERY
+   ========================================================= */
+
+.lp-moments-section {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(232, 168, 140, 0.1) 0%,
+    transparent 65%
+  );
+}
+
+.lp-moments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.85rem;
+  align-items: start;
+}
+
+.lp-moments-grid--videos {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.lp-moment-card {
+  position: relative;
+  border: 1px solid rgba(244, 220, 173, 0.42);
+  background: #fff9f0;
+  color: #48101f;
+  padding: 0.8rem 0.8rem 1.15rem;
+  border-radius: 6px;
+  box-shadow: 0 18px 36px rgba(24, 6, 12, 0.45);
+  transform: rotate(var(--card-tilt, 0deg));
+  cursor: pointer;
+  text-align: left;
+  transition: box-shadow 0.25s ease;
+}
+
+.lp-moment-card--filmstrip {
+  background: #48101f;
+  color: #fff7eb;
+  border-color: rgba(244, 220, 173, 0.48);
+  padding-top: 1.45rem;
+}
+
+.lp-film-sprockets {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  right: 12px;
+  height: 8px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(244, 220, 173, 0.72) 0 10px,
+    transparent 10px 18px
+  );
+  border-radius: 2px;
+}
+
+.lp-moment-photo-wrap {
+  overflow: hidden;
+  border-radius: 3px;
+  margin-bottom: 0.7rem;
+  background: rgba(22, 27, 58, 0.08);
+}
+
+.lp-moment-photo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.lp-moment-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.lp-moment-caption {
+  font-family: var(--font-hand);
+  font-size: 1.32rem;
+}
+
+.lp-moment-date {
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+
+/* =========================================================
+   4. OUR JOURNEY MILESTONES
+   ========================================================= */
+
+.lp-journey-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.lp-milestone {
+  background: rgba(74, 22, 38, 0.78);
+  border: 1px solid rgba(244, 220, 173, 0.28);
+  border-radius: 16px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.lp-milestone-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #f4dcad;
+}
+
+.lp-milestone-photo-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1b1938;
+}
+
+.lp-milestone-photo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.lp-milestone-date {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: #fff7eb;
+}
+
+.lp-milestone-caption {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #d8cee8;
+}
+
+/* =========================================================
+   5. THE FUTURE / 2027
+   ========================================================= */
+
+.lp-future-section {
+  position: relative;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(232, 168, 140, 0.14) 55%,
+    rgba(244, 220, 173, 0.12) 100%
+  );
+}
+
+.lp-future-inner {
+  max-width: 680px;
+}
+
+.lp-arch-2027 {
+  position: relative;
+  width: min(260px, 75vw);
+  margin: 0 auto 1.5rem;
+}
+
+.lp-arch-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 22px rgba(244, 220, 173, 0.45));
+}
+
+.lp-arch-year {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-size: 2.85rem;
+  font-weight: 700;
+  color: #f4dcad;
+  text-shadow: 0 0 24px rgba(244, 220, 173, 0.7);
+}
+
+.lp-future-text {
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: #f1e6db;
+  margin-top: 0.65rem;
+}
+
+/* =========================================================
+   6. FINAL LETTER
+   ========================================================= */
+
+.lp-letter-card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: linear-gradient(160deg, #fffaf0 0%, #f5ebdc 100%);
+  color: #2c2138;
+  border-radius: 18px;
+  border: 1.5px solid rgba(244, 220, 173, 0.7);
+  box-shadow: 0 26px 60px rgba(10, 12, 30, 0.5);
+  padding: clamp(2rem, 4.5vw, 3.25rem);
+  text-align: center;
+}
+
+.lp-letter-eyebrow {
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #7d5b7a;
+  margin-bottom: 0.45rem;
+}
+
+.lp-letter-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: #242246;
+  margin-bottom: 1.5rem;
+}
+
+.lp-letter-body {
+  font-family: var(--font-hand);
+  font-size: clamp(1.32rem, 2.4vw, 1.58rem);
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.lp-letter-cta {
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================================================
+   LIGHTBOX MODAL
+   ========================================================= */
+
+.lp-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(32, 8, 16, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.lp-lightbox-card {
+  position: relative;
+  width: min(680px, 94vw);
+  background: #48101f;
+  border: 1px solid rgba(244, 220, 173, 0.45);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
+}
+
+.lp-lightbox-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 220, 173, 0.4);
+  background: rgba(56, 16, 28, 0.85);
+  color: #fff7eb;
+  cursor: pointer;
+}
+
+.lp-lightbox-img-wrap {
+  max-height: 68vh;
+  overflow: hidden;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  background: #2c0a14;
+}
+
+.lp-lightbox-img {
+  max-width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+}
+
+.lp-lightbox-footer {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lp-lightbox-nav {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 220, 173, 0.45);
+  background: rgba(255, 247, 235, 0.08);
+  color: #f4dcad;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.lp-lightbox-meta {
+  text-align: center;
+}
+
+.lp-lightbox-meta p {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: #fff7eb;
+}
+
+.lp-lightbox-meta span {
+  font-size: 0.78rem;
+  color: #d8cee8;
+}
+
+/* =========================================================
+   RESPONSIVE ADAPTATION
+   ========================================================= */
+
+@media (max-width: 880px) {
+  .lp-nav-links {
+    display: none;
+  }
+
+  .lp-timeline-line {
+    left: 16px;
+  }
+
+  .lp-tl-item {
+    width: calc(100% - 2.75rem);
+    align-self: flex-end !important;
+  }
+
+  .lp-tl-item--left .lp-tl-node,
+  .lp-tl-item--right .lp-tl-node {
+    left: -2.7rem;
+    right: auto;
+  }
+
+  .lp-moments-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lp-journey-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .lp-moments-grid,
+  .lp-journey-track {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(22, 27, 58, 0.65) 0%,
+      rgba(22, 27, 58, 0.45) 55%,
+      rgba(22, 27, 58, 0.85) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-star,
+  .lp-petal {
+    animation: none !important;
+  }
+}
